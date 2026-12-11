@@ -137,6 +137,7 @@ function drawCard(target, hideFinances) {
     return;
   }
 
+  const chartOrder = [0, 1, 2, 5, 4, 3];
   const point = (index, radius) => [
     400 + radius * Math.sin(index * Math.PI / 3),
     453 - radius * Math.cos(index * Math.PI / 3),
@@ -156,7 +157,7 @@ function drawCard(target, hideFinances) {
     polygon(labels.map(() => 173 * scale));
     ctx.stroke();
   }
-  polygon(result.stats.map(value => 173 * value / 255));
+  polygon(chartOrder.map(index => 173 * result.stats[index] / 255));
   ctx.fillStyle = '#f4d47355';
   ctx.fill();
   ctx.strokeStyle = '#f4d473';
@@ -164,9 +165,9 @@ function drawCard(target, hideFinances) {
   ctx.stroke();
   ctx.fillStyle = '#f5f1e8';
   ctx.font = 'bold 26px system-ui';
-  for (const [i, label] of labels.entries()) {
-    const [x, y] = point(i, 208);
-    ctx.fillText(label + result.stats[i], x, y + 8);
+  for (const [position, index] of chartOrder.entries()) {
+    const [x, y] = point(position, 208);
+    ctx.fillText(labels[index] + result.stats[index], x, y + 8);
   }
   ctx.fillStyle = '#f4d473';
   ctx.font = 'bold 31px system-ui';
