@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="pokemon.js"></script>
 <script defer src="rules.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=share-update"></script>
 </head>
 <body>
 <main>
@@ -33,9 +33,8 @@
 <canvas id="card" width="800" height="850" aria-label="診断結果カード"></canvas>
 <dl id="stats" aria-label="種族値"></dl>
 <p id="abilities"></p>
-<label class="privacy"><input type="checkbox" id="hide-finances">共有画像・投稿文からD・S・合計と特性を省く</label>
+<label class="privacy"><input type="checkbox" id="hide-finances">投稿文からD・S・合計と特性を省く</label>
 <div class="actions">
-<button type="button" id="download">画像を保存</button>
 <button type="button" id="copy">投稿文をコピー</button>
 <a id="share" target="_blank" rel="noopener noreferrer">Xで投稿</a>
 <button type="button" id="edit">入力に戻る</button>
