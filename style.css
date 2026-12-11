@@ -1,0 +1,30 @@
+:root {color-scheme: dark; font-family: system-ui,sans-serif; color:#f5f1e8; background:#131622; --accent:#f4d473}
+* {box-sizing:border-box}
+body {margin:0; background:radial-gradient(ellipse at top,#2d324d,transparent 600px)}
+main {max-width:700px; margin:auto; padding:28px 16px 40px}
+header p, #result-name {color:var(--accent); margin:0}
+h1 {font-size:clamp(30px,7vw,56px); margin:4px 0 24px; letter-spacing:-.04em}
+h1 span {display:inline-block; margin-left:.3em; color:var(--accent); font-size:.68em}
+form,section {padding:clamp(14px,4vw,28px); border:1px solid #464d66; border-radius:22px; background:#202437}
+.fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+label {display:block; font-size:.88rem}
+input,select,button,a,textarea {font:inherit}
+input:not([type=checkbox]),select,textarea {display:block; width:100%; padding:10px; border:1px solid #626b88; border-radius:8px; background:#141827; color:inherit; margin-top:4px; font-size:16px}
+form > label {margin:14px 0}
+fieldset {border:0; padding:0; margin:16px 0}
+legend {margin-bottom:8px}
+legend span {color:var(--accent); margin-left:10px}
+#hobbies,.actions {display:flex; flex-wrap:wrap; gap:7px}
+#hobbies label {display:flex; align-items:center; gap:5px; padding:7px 9px; border:1px solid #555d78; border-radius:18px}
+#hobbies label:has(:checked) {border-color:var(--accent); color:var(--accent)}
+#hobbies label:has(:disabled) {opacity:.52}
+input[type=checkbox] {accent-color:var(--accent)}
+button,a#share {color:inherit; padding:10px 13px; cursor:pointer; border:1px solid #626b88; border-radius:9px; background:#30364c; text-decoration:none}
+button.primary {width:100%; background:var(--accent); color:#131622; font-weight:800; border:0}
+canvas {width:min(100%,440px); display:block; margin:auto; height:auto; border-radius:16px}
+dl {display:flex; gap:6px; justify-content:space-between; text-align:center}
+dt {color:var(--accent)}
+dd {margin:0}
+.privacy {display:flex; gap:6px; align-items:center; margin:14px 0}
+details {margin-top:20px; color:#e1ddcf}
+[hidden] {display:none!important}

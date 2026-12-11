@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポケ婚 種族値診断</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="pokemon.js"></script>
+<script defer src="rules.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><p>プロフィール診断</p><h1>ポケ婚<span>種族値診断</span></h1></header>
+<form id="profile">
+<div class="fields">
+<label>ニックネーム（任意）<input name="nickname" maxlength="24" placeholder="トレーナー"></label>
+<label>身長・年収の比較区分<select name="sex" required><option value="">選択</option><option value="male">男性</option><option value="female">女性</option><option value="all">男女共通</option></select></label>
+<label>H 身長（cm）<input name="height" type="number" min="80" max="250" step="0.1" inputmode="decimal" required></label>
+<label>A 年齢（歳）<input name="age" type="number" min="18" max="120" inputmode="numeric" required></label>
+<label>B 容姿（自己評価）<select id="beauty" name="beauty"></select></label>
+<label>C コミュ力（自己評価）<select id="communication" name="communication"></select></label>
+<label>D 純資産（万円）<input name="assets" type="number" step="any" required placeholder="マイナス可"></label>
+<label>S 年収（万円）<input name="salary" type="number" min="0" step="any" required></label>
+</div>
+<label>職業<select name="job" id="job" required><option value="">選択</option></select></label>
+<fieldset><legend>趣味 <span id="hobby-count" aria-live="polite">0 / 3</span></legend><div id="hobbies"></div></fieldset>
+<button class="primary" type="submit">診断する</button>
+</form>
+<section id="result" hidden aria-live="polite" tabindex="-1">
+<p id="result-name"></p>
+<h2 id="pokemon-name"></h2>
+<canvas id="card" width="800" height="850" aria-label="診断結果カード"></canvas>
+<dl id="stats" aria-label="種族値"></dl>
+<p id="abilities"></p>
+<label class="privacy"><input type="checkbox" id="hide-finances">共有画像・投稿文からD・S・合計と特性を省く</label>
+<div class="actions">
+<button type="button" id="download">画像を保存</button>
+<button type="button" id="copy">投稿文をコピー</button>
+<a id="share" target="_blank" rel="noopener noreferrer">Xで投稿</a>
+<button type="button" id="edit">入力に戻る</button>
+</div>
+<p id="feedback" role="status"></p>
+<textarea id="copy-fallback" hidden readonly aria-label="投稿文"></textarea>
+</section>
+<details><summary>診断について</summary><p>入力は端末内で処理します。診断結果には種族値と特性名を表示します。身長は公的統計を参照し、純資産・年収はゲーム用の換算を含みます。</p></details>
+</main>
+</body>
+</html>
