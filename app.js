@@ -5,7 +5,7 @@ const heightReference = {
 const assetCurve = [[0,50],[100,75],[300,90],[500,110],[1000,145],[1500,175],[2000,205],[3000,255]];
 // Provisional game curve in 万円. Replace with calibrated curves when statistics are available.
 const salaryCurve = [[0,1],[100,20],[200,40],[300,60],[400,80],[500,100],[600,120],[800,160],[1000,190],[1300,235],[1500,255]];
-const selfRatings = [[5,30,70],[20,50,90],[35,75,115],[40,95,140],[30,115,170]];
+const selfRatings = [[5,30,70],[35,50,70],[35,75,115],[75,95,115],[30,115,170]];
 const labels = ['H','A','B','C','D','S'];
 
 function interpolate(value, points) {
@@ -30,7 +30,9 @@ function rating(value, random) {
 
 function makeStats(profile, random) {
   const [mean, deviation] = heightReference[profile.sex];
-  const height = Math.min(255, Math.max(1, Math.round(75 + 25 * (profile.height - mean) / deviation)));
+  const heightZScore = (profile.height - mean) / deviation;
+  const heightPointsPerDeviation = heightZScore < 0 ? 10 : 25;
+  const height = Math.min(255, Math.max(40, Math.round(75 + heightPointsPerDeviation * heightZScore)));
   const age = Math.max(1, 225 - 4 * profile.age);
   const assets = profile.assets < 0 ? 45 : profile.assets >= 3000 ? 255
     : Math.min(250, 5 * Math.round(interpolate(profile.assets, assetCurve) / 5));
@@ -177,6 +179,55 @@ function drawCard(target, hideFinances) {
   ctx.fillText(result.abilities.join(' ／ '), 400, 783, 680);
 }
 
+function drawProfileSheet(ctx, profile, hideFinances) {
+  const ink = '#182c3c';
+  const accent = '#156756';
+  const statNames = ['身長', '年齢', '容姿', 'コミュ力', '純資産', '年収'];
+
+  function text(value, x, y, size, color = ink, bold = false, maxWidth = 680) {
+    ctx.fillStyle = color;
+    ctx.font = (bold ? 'bold ' : '') + size + 'px system-ui, sans-serif';
+    ctx.fillText(String(value), x, y, maxWidth);
+  }
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#f3f0e5';
+  ctx.fillRect(0, 0, 800, 850);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, 800, 13);
+
+  text('ポケ婚  /  種族値プロフィール', 48, 71, 27, accent, true);
+  text(profile.nickname || 'トレーナー', 48, 129, 31, ink, true);
+  ctx.fillStyle = ink;
+  ctx.fillRect(48, 158, 704, 125);
+  text('近いポケモン', 72, 198, 21, '#c8eadf');
+  text(profile.pokemon, 72, 253, 45, '#ffffff', true, 656);
+
+  text('種族値', 48, 334, 25, accent, true);
+  const visibleStats = hideFinances ? [0, 1, 2, 3] : [0, 1, 2, 3, 4, 5];
+  const columns = hideFinances ? 2 : 3;
+  const gap = 12;
+  const tileWidth = (704 - gap * (columns - 1)) / columns;
+  for (const [position, index] of visibleStats.entries()) {
+    const x = 48 + (position % columns) * (tileWidth + gap);
+    const y = 352 + Math.floor(position / columns) * 104;
+    ctx.fillStyle = '#fffdf7';
+    ctx.fillRect(x, y, tileWidth, 92);
+    text(labels[index] + '  ' + statNames[index], x + 14, y + 29, 19, accent, true);
+    text(profile.stats[index], x + 14, y + 75, 39, ink, true);
+  }
+
+  if (!hideFinances) {
+    text('合計 ' + profile.total, 48, 610, 29, accent, true);
+    text('特性', 48, 668, 23, accent, true);
+    text(profile.abilities.join('  ／  '), 48, 715, 28, ink, true, 704);
+  }
+
+  ctx.fillStyle = '#c2cfc3';
+  ctx.fillRect(48, 775, 704, 1);
+  text('#ポケ婚種族値診断', 48, 817, 22, accent);
+}
+
 function shareText() {
   const hidden = get('hide-finances').checked;
   const fields = labels.filter((_, index) => !hidden || index < 4)
@@ -235,7 +286,7 @@ get('download').addEventListener('click', () => {
   const image = document.createElement('canvas');
   image.width = canvas.width;
   image.height = canvas.height;
-  drawCard(image.getContext('2d'), get('hide-finances').checked);
+  drawProfileSheet(image.getContext('2d'), result, get('hide-finances').checked);
   const link = document.createElement('a');
   link.href = image.toDataURL('image/png');
   link.download = 'pokekon-result.png';
